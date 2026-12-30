@@ -19,9 +19,10 @@ See `README.md` for details.
 - At start, read `STATE.md`.
 - After each significant task, and on `end-sesh`, rewrite `STATE.md`: the whole current state, not a log.
 - For a non-trivial feature, write a spec first (`write-feature-spec`, saved in `specs/`) and code only after approval.
+- If an idea is approved but not built now, add it to `BACKLOG.md` (template in `myskills/templates/`). Before building a backlog item, check its status, the commits (`git log --grep <ID>`) and the code. When done, set it to `fatta` and put the ID in the commit message.
 
 ## Checks
-Run before saying a task is done: `python3 -c "import ast,pathlib;[ast.parse(p.read_text()) for p in pathlib.Path('src').rglob('*.py')]"` (syntax only, no tests)
+Run before saying a task is done: `python3 -c "import ast,pathlib;[ast.parse(p.read_text()) for p in pathlib.Path('src').rglob('*.py')]"` (syntax only, no tests); lint: `ruff check --no-cache --select F,E9 src`. Lint errors already there on 2026-12-30: 1 (fix only if asked).
 
 ## Safety
 - Never force-push.
