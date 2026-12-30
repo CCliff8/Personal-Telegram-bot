@@ -14,3 +14,16 @@ Personal Telegram bot (productivity assistant) that runs on Railway and uses Cla
 - Never read out, print or commit `.env`, `credentials.json`, `token.json` or `memory.md`
 
 See `README.md` for details.
+
+## Sessions
+- At start, read `STATE.md`.
+- After each significant task, and on `end-sesh`, rewrite `STATE.md`: the whole current state, not a log.
+- For a non-trivial feature, write a spec first (`write-feature-spec`, saved in `specs/`) and code only after approval.
+
+## Checks
+Run before saying a task is done: `python3 -c "import ast,pathlib;[ast.parse(p.read_text()) for p in pathlib.Path('src').rglob('*.py')]"` (syntax only, no tests)
+
+## Safety
+- Never force-push.
+- Never delete anything outside this project.
+- Never commit or print secrets (`.env`, tokens, credential files, personal data).
